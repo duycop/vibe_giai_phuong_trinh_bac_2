@@ -1,0 +1,6 @@
+{
+  "name": "QuadSolve Android",
+  "description": "Ứng dụng Android Kotlin Material Design 3 giải phương trình bậc hai với đồ thị Parabol trực quan và 3 màn hình.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
