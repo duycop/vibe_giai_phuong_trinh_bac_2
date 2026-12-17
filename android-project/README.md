@@ -8,10 +8,11 @@
 3. **`AuthorScreen.kt` (Thông tin tác giả):** Thông tin tác giả, công nghệ áp dụng và nút gửi email qua `Intent.ACTION_SENDTO`.
 
 ## Yêu cầu môi trường
-- Android Studio Ladybug trở lên
-- JDK 17
+- Android Studio Otter (2025.2.3) trở lên
+- JDK 17+
+- Android Gradle Plugin `9.0.1` · Gradle `9.6.0`
 - Android SDK 35 (`minSdk = 24`, `targetSdk = 35`)
-- Kotlin `2.0.21` · Jetpack Compose BOM `2024.10.01`
+- Jetpack Compose BOM `2024.10.01`
 
 ## Cách chạy
 1. Mở thư mục này bằng **Android Studio**.

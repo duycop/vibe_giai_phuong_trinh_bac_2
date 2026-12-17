@@ -79,9 +79,11 @@ Cách thiết kế này giúp tầng UI (`SolverScreen.kt`) dùng câu lệnh `w
 ```text
 .
 ├── android-project/                     # Dự án Android Studio hoàn chỉnh (Kotlin + Material 3)
-│   ├── build.gradle.kts                 # Cấu hình AGP 8.7.2 & Kotlin 2.0.21
+│   ├── build.gradle.kts                 # Cấu hình AGP 9.0.1 (tích hợp Kotlin) & Compose 2.2.10
 │   ├── settings.gradle.kts              # Khai báo module :app
 │   ├── gradle.properties
+│   ├── gradle/wrapper/
+│   │   └── gradle-wrapper.properties    # Gradle 9.6.0
 │   └── app/
 │       ├── build.gradle.kts             # Compose BOM 2024.10.01, Material 3, Navigation
 │       └── src/main/
@@ -121,7 +123,7 @@ Cách thiết kế này giúp tầng UI (`SolverScreen.kt`) dùng câu lệnh `w
 ## 5. Hướng dẫn cài đặt và chạy thử
 
 ### Cách 1: Chạy ứng dụng Android trên Android Studio / Thiết bị thật
-1. Mở **Android Studio** (khuyến nghị phiên bản Ladybug trở lên).
+1. Mở **Android Studio** (khuyến nghị phiên bản Otter 2025.2.3+ hỗ trợ AGP 9.x và Gradle 9.6.0).
 2. Chọn **File → Open** và trỏ tới thư mục `android-project/` (hoặc bấm **Tải Project (.zip)** trên giao diện web rồi giải nén).
 3. Chờ Gradle đồng bộ các thư viện Jetpack Compose & Material 3.
 4. Chọn thiết bị ảo (**Android Emulator**, API 24+) hoặc điện thoại Android thật đã bật USB Debugging, sau đó nhấn **Run** (`Shift + F10`).

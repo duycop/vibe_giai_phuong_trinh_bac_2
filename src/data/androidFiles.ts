@@ -12,6 +12,7 @@ import parabolaCanvasKt from '../../android-project/app/src/main/java/com/exampl
 import introScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/IntroScreen.kt?raw';
 import solverScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/SolverScreen.kt?raw';
 import authorScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/AuthorScreen.kt?raw';
+import gradleWrapperProps from '../../android-project/gradle/wrapper/gradle-wrapper.properties?raw';
 import androidReadmeMd from '../../android-project/README.md?raw';
 
 export interface AndroidProjectFile {
@@ -93,8 +94,16 @@ export const ANDROID_PROJECT_FILES: AndroidProjectFile[] = [
     name: 'build.gradle.kts',
     path: 'build.gradle.kts',
     group: 'Gradle & Config',
-    summary: 'Cấu hình plugin AGP 8.7 và Kotlin 2.0 toàn dự án.',
+    summary: 'Cấu hình plugin AGP 9.0.1 (tích hợp Kotlin) và Compose 2.2.10 toàn dự án.',
     content: rootBuildGradle,
+  },
+  {
+    id: 'gradle_wrapper',
+    name: 'gradle-wrapper.properties',
+    path: 'gradle/wrapper/gradle-wrapper.properties',
+    group: 'Gradle & Config',
+    summary: 'Cấu hình Gradle Wrapper 9.6.0 tương thích với AGP 9.0.1.',
+    content: gradleWrapperProps,
   },
   {
     id: 'settings_gradle',
