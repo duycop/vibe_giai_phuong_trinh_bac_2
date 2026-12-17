@@ -12,6 +12,7 @@ import parabolaCanvasKt from '../../android-project/app/src/main/java/com/exampl
 import introScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/IntroScreen.kt?raw';
 import solverScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/SolverScreen.kt?raw';
 import authorScreenKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/ui/screens/AuthorScreen.kt?raw';
+import androidReadmeMd from '../../android-project/README.md?raw';
 
 export interface AndroidProjectFile {
   id: string;
@@ -134,5 +135,13 @@ export const ANDROID_PROJECT_FILES: AndroidProjectFile[] = [
     group: 'Android Resources',
     summary: 'Theme nền khởi động không ActionBar mặc định của Android.',
     content: themesXml,
+  },
+  {
+    id: 'android_readme',
+    name: 'README.md',
+    path: 'README.md',
+    group: 'Gradle & Config',
+    summary: 'Tài liệu hướng dẫn cấu trúc và cách chạy dự án trong Android Studio.',
+    content: androidReadmeMd,
   },
 ];
