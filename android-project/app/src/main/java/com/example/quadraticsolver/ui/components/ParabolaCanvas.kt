@@ -12,11 +12,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.quadraticsolver.R
 import com.example.quadraticsolver.model.QuadraticSolver
 import com.example.quadraticsolver.model.SolutionState
 import kotlin.math.abs
@@ -38,6 +40,7 @@ fun ParabolaCanvas(
     val axisColor = MaterialTheme.colorScheme.onSurfaceVariant
     val vertexColor = Color(0xFFD97706)
     val rootColor = Color(0xFF059669)
+    val vertexSymbol = stringResource(R.string.vertex_symbol)
     val textMeasurer = rememberTextMeasurer()
 
     Canvas(
@@ -150,7 +153,7 @@ fun ParabolaCanvas(
             if (svx in 0f..w && svy in 0f..h) {
                 drawCircle(vertexColor, radius = 9f, center = Offset(svx, svy))
                 drawCircle(Color.White, radius = 4f, center = Offset(svx, svy))
-                val label = "I(${QuadraticSolver.fmt(vx)}, ${QuadraticSolver.fmt(vy)})"
+                val label = "$vertexSymbol(${QuadraticSolver.fmt(vx)}, ${QuadraticSolver.fmt(vy)})"
                 val measured = textMeasurer.measure(
                     text = label,
                     style = TextStyle(fontSize = 11.sp, color = onSurface)

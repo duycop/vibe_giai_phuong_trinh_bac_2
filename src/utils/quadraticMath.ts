@@ -1,3 +1,5 @@
+import { AppLocale } from '../i18n/translations';
+
 export type SolutionKind = 'two_real' | 'double_real' | 'complex' | 'linear';
 
 export interface QuadraticSolution {
@@ -53,8 +55,14 @@ export function formatEquation(a: number, b: number, c: number): string {
   return `${parts.join(' ')} = 0`;
 }
 
-export function solveQuadratic(a: number, b: number, c: number): QuadraticSolution {
+export function solveQuadratic(
+  a: number,
+  b: number,
+  c: number,
+  locale: AppLocale = 'en'
+): QuadraticSolution {
   const equation = formatEquation(a, b, c);
+  const isVi = locale === 'vi';
 
   if (Math.abs(a) < EPSILON) {
     if (Math.abs(b) < EPSILON && Math.abs(c) < EPSILON) {
@@ -71,10 +79,15 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
         vieteSum: null,
         vieteProduct: null,
         infiniteSolutions: true,
-        steps: [
-          'Vì a = 0, b = 0, c = 0 nên phương trình có dạng 0x = 0.',
-          'Phương trình có vô số nghiệm với mọi x ∈ ℝ.',
-        ],
+        steps: isVi
+          ? [
+              'Vì a = 0, b = 0, c = 0 nên phương trình có dạng 0x = 0.',
+              'Phương trình có vô số nghiệm với mọi x ∈ ℝ.',
+            ]
+          : [
+              'Since a = 0, b = 0, and c = 0, the equation becomes 0x = 0.',
+              'The equation has infinitely many solutions for all x ∈ ℝ.',
+            ],
       };
     }
 
@@ -92,10 +105,15 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
         vieteSum: null,
         vieteProduct: null,
         infiniteSolutions: false,
-        steps: [
-          `Vì a = 0, b = 0 và c = ${fmtNum(c)} ≠ 0 nên phương trình vô lý (${fmtNum(c)} = 0).`,
-          'Phương trình vô nghiệm.',
-        ],
+        steps: isVi
+          ? [
+              `Vì a = 0, b = 0 và c = ${fmtNum(c)} ≠ 0 nên phương trình vô lý (${fmtNum(c)} = 0).`,
+              'Phương trình vô nghiệm.',
+            ]
+          : [
+              `Since a = 0, b = 0, and c = ${fmtNum(c)} ≠ 0, the statement ${fmtNum(c)} = 0 is inconsistent.`,
+              'The equation has no solution.',
+            ],
       };
     }
 
@@ -113,10 +131,15 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
       vieteSum: null,
       vieteProduct: null,
       infiniteSolutions: false,
-      steps: [
-        `Vì a = 0, phương trình suy biến thành bậc nhất: ${fmtNum(b)}x + ${fmtNum(c)} = 0.`,
-        `Nghiệm duy nhất: x = -c / b = ${fmtNum(root)}.`,
-      ],
+      steps: isVi
+        ? [
+            `Vì a = 0, phương trình suy biến thành bậc nhất: ${fmtNum(b)}x + ${fmtNum(c)} = 0.`,
+            `Nghiệm duy nhất: x = -c / b = ${fmtNum(root)}.`,
+          ]
+        : [
+            `Since a = 0, the equation reduces to a linear equation: ${fmtNum(b)}x + ${fmtNum(c)} = 0.`,
+            `Unique root: x = -c / b = ${fmtNum(root)}.`,
+          ],
     };
   }
 
@@ -124,12 +147,19 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
   const vertexX = -b / (2 * a);
   const vertexY = a * vertexX * vertexX + b * vertexX + c;
 
-  const baseSteps = [
-    `Phương trình đã nhập: ${equation}`,
-    `Xác định hệ số: a = ${fmtNum(a)}, b = ${fmtNum(b)}, c = ${fmtNum(c)}`,
-    `Tính biệt thức Δ = b² - 4ac = (${fmtNum(b)})² - 4·(${fmtNum(a)})·(${fmtNum(c)}) = ${fmtNum(delta)}`,
-    `Tọa độ đỉnh Parabol I(${fmtNum(vertexX)}, ${fmtNum(vertexY)}) · Trục đối xứng x = ${fmtNum(vertexX)}`,
-  ];
+  const baseSteps = isVi
+    ? [
+        `Phương trình đã nhập: ${equation}`,
+        `Xác định hệ số: a = ${fmtNum(a)}, b = ${fmtNum(b)}, c = ${fmtNum(c)}`,
+        `Tính biệt thức Δ = b² - 4ac = (${fmtNum(b)})² - 4·(${fmtNum(a)})·(${fmtNum(c)}) = ${fmtNum(delta)}`,
+        `Tọa độ đỉnh Parabol I(${fmtNum(vertexX)}, ${fmtNum(vertexY)}) · Trục đối xứng x = ${fmtNum(vertexX)}`,
+      ]
+    : [
+        `Equation: ${equation}`,
+        `Coefficients: a = ${fmtNum(a)}, b = ${fmtNum(b)}, c = ${fmtNum(c)}`,
+        `Discriminant Δ = b² - 4ac = (${fmtNum(b)})² - 4·(${fmtNum(a)})·(${fmtNum(c)}) = ${fmtNum(delta)}`,
+        `Vertex V(${fmtNum(vertexX)}, ${fmtNum(vertexY)}) · Axis of symmetry x = ${fmtNum(vertexX)}`,
+      ];
 
   if (delta > EPSILON) {
     const sqrtDelta = Math.sqrt(delta);
@@ -151,7 +181,9 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
       infiniteSolutions: false,
       steps: [
         ...baseSteps,
-        `Vì Δ = ${fmtNum(delta)} > 0, phương trình có 2 nghiệm thực phân biệt:`,
+        isVi
+          ? `Vì Δ = ${fmtNum(delta)} > 0, phương trình có 2 nghiệm thực phân biệt:`
+          : `Since Δ = ${fmtNum(delta)} > 0, there are two distinct real roots:`,
         `x₁ = (-b - √Δ) / (2a) = ${fmtNum(x1)}`,
         `x₂ = (-b + √Δ) / (2a) = ${fmtNum(x2)}`,
       ],
@@ -175,7 +207,9 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
       infiniteSolutions: false,
       steps: [
         ...baseSteps,
-        'Vì Δ = 0, phương trình có nghiệm kép (Parabol tiếp xúc trục Ox):',
+        isVi
+          ? 'Vì Δ = 0, phương trình có nghiệm kép (Parabol tiếp xúc trục Ox):'
+          : 'Since Δ = 0, there is one repeated root (parabola touches the x-axis):',
         `x₁ = x₂ = -b / (2a) = ${fmtNum(x)}`,
       ],
     };
@@ -198,7 +232,9 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticSoluti
     infiniteSolutions: false,
     steps: [
       ...baseSteps,
-      `Vì Δ = ${fmtNum(delta)} < 0, phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp):`,
+      isVi
+        ? `Vì Δ = ${fmtNum(delta)} < 0, phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp):`
+        : `Since Δ = ${fmtNum(delta)} < 0, there are no real roots (two complex conjugate roots):`,
       `x₁ = ${fmtNum(realPart)} - ${fmtNum(imagPart)}i`,
       `x₂ = ${fmtNum(realPart)} + ${fmtNum(imagPart)}i`,
     ],

@@ -4,6 +4,7 @@ import gradleProperties from '../../android-project/gradle.properties?raw';
 import appBuildGradle from '../../android-project/app/build.gradle.kts?raw';
 import androidManifest from '../../android-project/app/src/main/AndroidManifest.xml?raw';
 import stringsXml from '../../android-project/app/src/main/res/values/strings.xml?raw';
+import stringsViXml from '../../android-project/app/src/main/res/values-vi/strings.xml?raw';
 import themesXml from '../../android-project/app/src/main/res/values/themes.xml?raw';
 import mainActivityKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/MainActivity.kt?raw';
 import quadraticSolverKt from '../../android-project/app/src/main/java/com/example/quadraticsolver/model/QuadraticSolver.kt?raw';
@@ -131,11 +132,19 @@ export const ANDROID_PROJECT_FILES: AndroidProjectFile[] = [
   },
   {
     id: 'strings_xml',
-    name: 'strings.xml',
+    name: 'values/strings.xml',
     path: 'app/src/main/res/values/strings.xml',
     group: 'Android Resources',
-    summary: 'Tài nguyên chuỗi tiếng Việt cho tên ứng dụng và các tab điều hướng.',
+    summary: 'Tài nguyên chuỗi mặc định bằng tiếng Anh (fallback cho mọi ngôn ngữ).',
     content: stringsXml,
+  },
+  {
+    id: 'strings_vi_xml',
+    name: 'values-vi/strings.xml',
+    path: 'app/src/main/res/values-vi/strings.xml',
+    group: 'Android Resources',
+    summary: 'Tài nguyên chuỗi tiếng Việt, tự động kích hoạt khi ngôn ngữ máy là tiếng Việt.',
+    content: stringsViXml,
   },
   {
     id: 'themes_xml',

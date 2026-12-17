@@ -25,9 +25,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.quadraticsolver.R
 
 @Composable
 fun IntroScreen(
@@ -62,7 +64,7 @@ fun IntroScreen(
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     Text(
-                        text = "Phương trình bậc hai một ẩn",
+                        text = stringResource(R.string.intro_heading),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -74,7 +76,7 @@ fun IntroScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "ax² + bx + c = 0   (a ≠ 0)",
+                        text = stringResource(R.string.intro_formula),
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold
@@ -85,7 +87,7 @@ fun IntroScreen(
                 }
 
                 Text(
-                    text = "Ứng dụng hỗ trợ giải chính xác phương trình bậc hai trên tập số thực & số phức, phân tích từng bước theo biệt thức Delta (Δ) và trực quan hóa đồ thị Parabol y = ax² + bx + c.",
+                    text = stringResource(R.string.intro_summary),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
@@ -99,28 +101,28 @@ fun IntroScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Biện luận theo biệt thức Δ = b² - 4ac",
+                    text = stringResource(R.string.intro_cases_title),
                     style = MaterialTheme.typography.titleMedium
                 )
 
                 CaseRow(
                     condition = "Δ > 0",
-                    description = "Phương trình có 2 nghiệm thực phân biệt. Parabol cắt trục hoành Ox tại 2 điểm."
+                    description = stringResource(R.string.case_gt_zero_desc)
                 )
                 HorizontalDivider()
                 CaseRow(
                     condition = "Δ = 0",
-                    description = "Phương trình có nghiệm kép x = -b / (2a). Đỉnh Parabol tiếp xúc trục Ox."
+                    description = stringResource(R.string.case_eq_zero_desc)
                 )
                 HorizontalDivider()
                 CaseRow(
                     condition = "Δ < 0",
-                    description = "Phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp). Parabol không cắt Ox."
+                    description = stringResource(R.string.case_lt_zero_desc)
                 )
                 HorizontalDivider()
                 CaseRow(
                     condition = "a = 0",
-                    description = "Suy biến thành phương trình bậc nhất bx + c = 0 với đồ thị là đường thẳng."
+                    description = stringResource(R.string.case_a_zero_desc)
                 )
             }
         }
@@ -132,11 +134,11 @@ fun IntroScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Ý nghĩa hình học & Định lý Vi-ét",
+                    text = stringResource(R.string.intro_geometry_title),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = "• Đỉnh Parabol I(-b/2a, -Δ/4a) là cực trị của hàm số.\n• Hệ số a > 0: bề lõm hướng lên; a < 0: bề lõm hướng xuống.\n• Khi Δ ≥ 0: tổng hai nghiệm S = x₁ + x₂ = -b/a và tích P = x₁·x₂ = c/a.",
+                    text = stringResource(R.string.intro_geometry_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -149,7 +151,7 @@ fun IntroScreen(
                 .fillMaxWidth()
                 .height(52.dp)
         ) {
-            Text(text = "Bắt đầu giải bài toán")
+            Text(text = stringResource(R.string.intro_cta))
             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowForward,

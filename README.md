@@ -88,9 +88,12 @@ Cách thiết kế này giúp tầng UI (`SolverScreen.kt`) dùng câu lệnh `w
 │       ├── build.gradle.kts             # Compose BOM 2024.10.01, Material 3, Navigation
 │       └── src/main/
 │           ├── AndroidManifest.xml
-│           ├── res/values/
-│           │   ├── strings.xml          # Chuỗi giao diện tiếng Việt
-│           │   └── themes.xml
+│           ├── res/
+│           │   ├── values/
+│           │   │   ├── strings.xml      # Ngôn ngữ mặc định: Tiếng Anh (fallback)
+│           │   │   └── themes.xml
+│           │   └── values-vi/
+│           │       └── strings.xml      # Ngôn ngữ Tiếng Việt (tự động kích hoạt theo máy)
 │           └── java/com/example/quadraticsolver/
 │               ├── MainActivity.kt              # Scaffold + TopAppBar + Bottom NavigationBar
 │               ├── model/

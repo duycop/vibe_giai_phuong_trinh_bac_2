@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { Code2, GraduationCap, Mail, Smartphone, User } from 'lucide-react';
+import { AppLocale, TRANSLATIONS } from '../i18n/translations';
 
 interface AuthorViewProps {
+  locale: AppLocale;
   onOpenKotlinSource?: () => void;
 }
 
-export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) => {
+export const AuthorView: React.FC<AuthorViewProps> = ({ locale, onOpenKotlinSource }) => {
   const [avatarError, setAvatarError] = useState(false);
+  const t = TRANSLATIONS[locale];
 
   return (
     <div className="space-y-4 p-4 pb-6">
@@ -16,7 +19,7 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
           {!avatarError ? (
             <img
               src="/src/assets/images/author_developer_avatar_1797467907033.jpg"
-              alt="Chân dung tác giả Nguyễn Minh Anh"
+              alt="Nguyễn Minh Anh"
               referrerPolicy="no-referrer"
               onError={() => setAvatarError(true)}
               className="h-full w-full object-cover"
@@ -31,11 +34,9 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
         <h2 className="mt-3 text-lg font-semibold text-slate-900 dark:text-slate-100">
           Nguyễn Minh Anh
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          Lập trình viên Android · Khoa Công nghệ Thông tin
-        </p>
+        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t.authorRole}</p>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Thiết kế và phát triển ứng dụng học tập trực quan trên nền tảng di động Android, kết hợp ngôn ngữ Kotlin hiện đại với hệ thống giao diện Material Design 3.
+          {t.authorBio}
         </p>
       </section>
 
@@ -45,10 +46,10 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
           <Code2 className="mt-0.5 h-5 w-5 shrink-0 text-[#005AC1] dark:text-[#ADC6FF]" />
           <div className="min-w-0">
             <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
-              Ngôn ngữ &amp; Kiến trúc
+              {t.authorStackTitle}
             </h3>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Kotlin 2.0 · Jetpack Compose · Material Design 3 (Material You) · Compose Canvas
+              {t.authorStackBody}
             </p>
           </div>
         </div>
@@ -57,10 +58,10 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
           <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-[#005AC1] dark:text-[#ADC6FF]" />
           <div className="min-w-0">
             <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
-              Cấu trúc ứng dụng Android
+              {t.authorAppTitle}
             </h3>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              3 màn hình điều hướng qua NavigationBar: Giới thiệu bài toán, Giải toán &amp; Đồ thị, Thông tin tác giả.
+              {t.authorAppBody}
             </p>
           </div>
         </div>
@@ -69,10 +70,10 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
           <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#005AC1] dark:text-[#ADC6FF]" />
           <div className="min-w-0">
             <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
-              Mục tiêu đề tài
+              {t.authorGoalTitle}
             </h3>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Hỗ trợ học sinh, sinh viên kiểm tra nhanh nghiệm thực/phức và quan sát sự thay đổi của Parabol theo các hệ số a, b, c.
+              {t.authorGoalBody}
             </p>
           </div>
         </div>
@@ -81,11 +82,11 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
       {/* Contact & Source Actions */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <a
-          href="mailto:minhanh.dev@example.edu.vn?subject=Phan%20hoi%20ung%20dung%20Giai%20Phuong%20Trinh%20Bac%20Hai"
+          href={`mailto:minhanh.dev@example.edu.vn?subject=${encodeURIComponent(t.emailSubject)}`}
           className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D8E2FF] px-4 py-2.5 text-sm font-semibold text-[#001A41] transition-colors hover:bg-[#C6D5FF] dark:bg-[#004494] dark:text-[#D8E2FF] dark:hover:bg-[#0053B3]"
         >
           <Mail className="h-4 w-4" />
-          <span>Gửi Email</span>
+          <span>{t.sendEmail}</span>
         </a>
 
         {onOpenKotlinSource && (
@@ -95,7 +96,7 @@ export const AuthorView: React.FC<AuthorViewProps> = ({ onOpenKotlinSource }) =>
             className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#191D26] dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <Code2 className="h-4 w-4" />
-            <span>Xem mã nguồn Kotlin</span>
+            <span>{t.viewKotlin}</span>
           </button>
         )}
       </div>

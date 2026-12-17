@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
@@ -26,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import com.example.quadraticsolver.ui.screens.AuthorScreen
 import com.example.quadraticsolver.ui.screens.IntroScreen
 import com.example.quadraticsolver.ui.screens.SolverScreen
@@ -44,26 +46,26 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class AppDestination(
-    val title: String,
-    val navLabel: String,
+    @StringRes val titleRes: Int,
+    @StringRes val navLabelRes: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
     INTRO(
-        title = "Giới thiệu bài toán",
-        navLabel = "Giới thiệu",
+        titleRes = R.string.title_intro,
+        navLabelRes = R.string.tab_intro,
         selectedIcon = Icons.Rounded.MenuBook,
         unselectedIcon = Icons.Outlined.MenuBook
     ),
     SOLVER(
-        title = "Giải phương trình bậc hai",
-        navLabel = "Giải toán",
+        titleRes = R.string.title_solver,
+        navLabelRes = R.string.tab_solver,
         selectedIcon = Icons.Rounded.Calculate,
         unselectedIcon = Icons.Outlined.Calculate
     ),
     AUTHOR(
-        title = "Thông tin tác giả",
-        navLabel = "Tác giả",
+        titleRes = R.string.title_author,
+        navLabelRes = R.string.tab_author,
         selectedIcon = Icons.Rounded.Info,
         unselectedIcon = Icons.Outlined.Info
     )
@@ -79,23 +81,24 @@ fun QuadraticSolverApp() {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(current.title) }
+                title = { Text(stringResource(current.titleRes)) }
             )
         },
         bottomBar = {
             NavigationBar {
                 destinations.forEachIndexed { index, destination ->
                     val selected = selectedTab == index
+                    val label = stringResource(destination.navLabelRes)
                     NavigationBarItem(
                         selected = selected,
                         onClick = { selectedTab = index },
                         icon = {
                             Icon(
                                 imageVector = if (selected) destination.selectedIcon else destination.unselectedIcon,
-                                contentDescription = destination.navLabel
+                                contentDescription = label
                             )
                         },
-                        label = { Text(destination.navLabel) }
+                        label = { Text(label) }
                     )
                 }
             }

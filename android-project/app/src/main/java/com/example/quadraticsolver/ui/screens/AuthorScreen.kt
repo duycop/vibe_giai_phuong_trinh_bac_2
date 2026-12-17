@@ -32,11 +32,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.quadraticsolver.R
 
 @Composable
 fun AuthorScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val emailAddress = stringResource(R.string.author_email_value)
+    val emailSubject = stringResource(R.string.author_email_subject)
 
     Column(
         modifier = modifier
@@ -62,23 +66,23 @@ fun AuthorScreen(modifier: Modifier = Modifier) {
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Person,
-                        contentDescription = "Ảnh đại diện tác giả",
+                        contentDescription = stringResource(R.string.author_avatar_desc),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(44.dp)
                     )
                 }
 
                 Text(
-                    text = "Nguyễn Minh Anh",
+                    text = stringResource(R.string.author_name),
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "Lập trình viên Android · Sinh viên CNTT",
+                    text = stringResource(R.string.author_role),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Phát triển ứng dụng toán học trực quan bằng Kotlin & Material Design 3.",
+                    text = stringResource(R.string.author_bio),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -88,24 +92,24 @@ fun AuthorScreen(modifier: Modifier = Modifier) {
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(vertical = 8.dp)) {
                 ListItem(
-                    headlineContent = { Text("Ngôn ngữ & Kiến trúc") },
-                    supportingContent = { Text("Kotlin 2.0 · Jetpack Compose · Material Design 3") },
+                    headlineContent = { Text(stringResource(R.string.author_stack_label)) },
+                    supportingContent = { Text(stringResource(R.string.author_stack_value)) },
                     leadingContent = {
                         Icon(Icons.Rounded.Code, contentDescription = null)
                     }
                 )
                 HorizontalDivider()
                 ListItem(
-                    headlineContent = { Text("Đề tài đồ án") },
-                    supportingContent = { Text("Giải phương trình bậc hai ax² + bx + c = 0 và vẽ đồ thị Parabol trực quan") },
+                    headlineContent = { Text(stringResource(R.string.author_topic_label)) },
+                    supportingContent = { Text(stringResource(R.string.author_topic_value)) },
                     leadingContent = {
                         Icon(Icons.Rounded.School, contentDescription = null)
                     }
                 )
                 HorizontalDivider()
                 ListItem(
-                    headlineContent = { Text("Email liên hệ") },
-                    supportingContent = { Text("minhanh.dev@example.edu.vn") },
+                    headlineContent = { Text(stringResource(R.string.author_email_label)) },
+                    supportingContent = { Text(emailAddress) },
                     leadingContent = {
                         Icon(Icons.Rounded.Email, contentDescription = null)
                     }
@@ -120,15 +124,15 @@ fun AuthorScreen(modifier: Modifier = Modifier) {
             FilledTonalButton(
                 onClick = {
                     val intent = Intent(Intent.ACTION_SENDTO).apply {
-                        data = Uri.parse("mailto:minhanh.dev@example.edu.vn")
-                        putExtra(Intent.EXTRA_SUBJECT, "Phản hồi ứng dụng Giải Phương Trình Bậc Hai")
+                        data = Uri.parse("mailto:$emailAddress")
+                        putExtra(Intent.EXTRA_SUBJECT, emailSubject)
                     }
                     runCatching { context.startActivity(intent) }
                 },
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(Icons.Rounded.Email, contentDescription = null)
-                Text("  Gửi Email")
+                Text("  ${stringResource(R.string.author_send_email)}")
             }
         }
     }

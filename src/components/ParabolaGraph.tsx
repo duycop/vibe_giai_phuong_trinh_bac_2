@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { AppLocale, TRANSLATIONS } from '../i18n/translations';
 import { QuadraticSolution, fmtNum } from '../utils/quadraticMath';
 
 interface ParabolaGraphProps {
@@ -6,9 +7,17 @@ interface ParabolaGraphProps {
   b: number;
   c: number;
   solution: QuadraticSolution;
+  locale: AppLocale;
 }
 
-export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution }) => {
+export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({
+  a,
+  b,
+  c,
+  solution,
+  locale,
+}) => {
+  const t = TRANSLATIONS[locale];
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hoverX, setHoverX] = useState<number | null>(null);
 
@@ -122,9 +131,8 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setHoverX(null)}
           role="img"
-          aria-label={`Đồ thị hàm số ${solution.equation}`}
+          aria-label={solution.equation}
         >
-          {/* Coordinate Grid */}
           {gridLines.xs.map((gx) => {
             const sx = toSvgX(gx);
             return (
@@ -177,7 +185,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             );
           })}
 
-          {/* Axes Ox and Oy */}
           {originY >= 0 && originY <= height && (
             <line
               x1={0}
@@ -199,7 +206,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             />
           )}
 
-          {/* Axis of symmetry */}
           {solution.vertexX !== null && (
             <line
               x1={toSvgX(solution.vertexX)}
@@ -213,7 +219,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             />
           )}
 
-          {/* Parabola / Line Path */}
           {curvePath && (
             <path
               d={curvePath}
@@ -224,7 +229,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             />
           )}
 
-          {/* Vertex Marker */}
           {solution.vertexX !== null && solution.vertexY !== null && (
             <g>
               {(() => {
@@ -240,7 +244,7 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
                       y={Math.max(14, vy - 8)}
                       className="fill-amber-700 text-[10px] font-mono font-semibold dark:fill-amber-300"
                     >
-                      {`I(${fmtNum(solution.vertexX)}, ${fmtNum(solution.vertexY)})`}
+                      {`${t.vertexSymbol}(${fmtNum(solution.vertexX)}, ${fmtNum(solution.vertexY)})`}
                     </text>
                   </>
                 );
@@ -248,7 +252,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             </g>
           )}
 
-          {/* Real Root Markers */}
           {rootPoints.map((pt) => {
             const rx = toSvgX(pt.x);
             const ry = toSvgY(0);
@@ -269,7 +272,6 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
             );
           })}
 
-          {/* Hover Inspection Marker */}
           {hoverSvgX !== null && hoverSvgY !== null && hoverSvgY >= 0 && hoverSvgY <= height && (
             <g>
               <line
@@ -295,7 +297,7 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
           <span className="truncate font-mono tabular-nums">
             {hoverX !== null && hoverY !== null
               ? `f(${fmtNum(hoverX)}) = ${fmtNum(hoverY)}`
-              : 'Di chuột lên đồ thị để xem tọa độ f(x)'}
+              : t.hoverPrompt}
           </span>
           <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
             Ox / Oy
@@ -304,7 +306,7 @@ export const ParabolaGraph: React.FC<ParabolaGraphProps> = ({ a, b, c, solution 
       </div>
 
       <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-        Xanh lá: nghiệm cắt Ox · Cam: đỉnh Parabol I · Nét đứt: trục đối xứng
+        {t.graphLegend}
       </p>
     </div>
   );

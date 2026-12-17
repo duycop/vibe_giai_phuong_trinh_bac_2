@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Giải Phương Trình Bậc Hai</string>
+    <string name="tab_intro">Giới thiệu</string>
+    <string name="tab_solver">Giải toán</string>
+    <string name="tab_author">Tác giả</string>
+
+    <string name="title_intro">Giới thiệu bài toán</string>
+    <string name="title_solver">Giải phương trình bậc hai</string>
+    <string name="title_author">Thông tin tác giả</string>
+
+    <!-- Màn hình Giới thiệu -->
+    <string name="intro_heading">Phương trình bậc hai một ẩn</string>
+    <string name="intro_formula">ax² + bx + c = 0   (a ≠ 0)</string>
+    <string name="intro_summary">Ứng dụng hỗ trợ giải chính xác phương trình bậc hai trên tập số thực &amp; số phức, phân tích từng bước theo biệt thức Delta (Δ) và trực quan hóa đồ thị Parabol y = ax² + bx + c.</string>
+    <string name="intro_cases_title">Biện luận theo biệt thức Δ = b² - 4ac</string>
+    <string name="case_gt_zero_desc">Phương trình có 2 nghiệm thực phân biệt. Parabol cắt trục hoành Ox tại 2 điểm.</string>
+    <string name="case_eq_zero_desc">Phương trình có nghiệm kép x = -b / (2a). Đỉnh Parabol tiếp xúc trục Ox.</string>
+    <string name="case_lt_zero_desc">Phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp). Parabol không cắt Ox.</string>
+    <string name="case_a_zero_desc">Suy biến thành phương trình bậc nhất bx + c = 0 với đồ thị là đường thẳng.</string>
+    <string name="intro_geometry_title">Ý nghĩa hình học &amp; Định lý Vi-ét</string>
+    <string name="intro_geometry_body">• Đỉnh Parabol I(-b/2a, -Δ/4a) là cực trị của hàm số.\n• Hệ số a &gt; 0: bề lõm hướng lên; a &lt; 0: bề lõm hướng xuống.\n• Khi Δ ≥ 0: tổng hai nghiệm S = x₁ + x₂ = -b/a và tích P = x₁·x₂ = c/a.</string>
+    <string name="intro_cta">Bắt đầu giải bài toán</string>
+
+    <!-- Màn hình Giải toán -->
+    <string name="preset_two_roots">2 nghiệm (Δ &gt; 0)</string>
+    <string name="preset_double_root">Nghiệm kép (Δ = 0)</string>
+    <string name="preset_complex_roots">Vô nghiệm thực (Δ &lt; 0)</string>
+    <string name="preset_linear">Suy biến (a = 0)</string>
+    <string name="coeff_a">Hệ số a</string>
+    <string name="coeff_b">Hệ số b</string>
+    <string name="coeff_c">Hệ số c</string>
+    <string name="reset_default">Đặt lại mặc định</string>
+    <string name="slider_a_label">Điều chỉnh nhanh hệ số a: %1$s</string>
+    <string name="graph_title">Đồ thị trực quan y = ax² + bx + c</string>
+    <string name="graph_legend">Chấm xanh lá: nghiệm cắt Ox · Chấm cam: đỉnh Parabol · Đường nét đứt: trục đối xứng</string>
+    <string name="vertex_symbol">I</string>
+
+    <string name="result_two_real_title">Hai nghiệm thực phân biệt</string>
+    <string name="result_two_real_roots">x₁ = %1$s   |   x₂ = %2$s</string>
+    <string name="result_delta_value">Δ = %1$s</string>
+    <string name="result_double_title">Nghiệm kép duy nhất</string>
+    <string name="result_double_root">x₁ = x₂ = %1$s</string>
+    <string name="result_delta_zero">Δ = 0</string>
+    <string name="result_complex_title">Vô nghiệm thực (Nghiệm phức)</string>
+    <string name="result_complex_roots">x₁,₂ = %1$s ± %2$si</string>
+    <string name="result_delta_negative">Δ = %1$s &lt; 0</string>
+    <string name="result_linear_title">Phương trình bậc nhất (a = 0)</string>
+    <string name="result_infinite">Vô số nghiệm</string>
+    <string name="result_single_root">x = %1$s</string>
+    <string name="result_no_solution">Vô nghiệm</string>
+
+    <string name="steps_title">Các bước giải chi tiết</string>
+    <string name="step_equation">Phương trình có dạng: %1$s</string>
+    <string name="step_coefficients">Hệ số: a = %1$s, b = %2$s, c = %3$s</string>
+    <string name="step_delta">Tính biệt thức Δ = b² - 4ac = (%1$s)² - 4·(%2$s)·(%3$s) = %4$s</string>
+    <string name="step_vertex">Đỉnh Parabol I(%1$s, %2$s) · Trục đối xứng x = %1$s</string>
+    <string name="step_two_real_reason">Vì Δ &gt; 0, phương trình có 2 nghiệm thực phân biệt:</string>
+    <string name="step_x1">x₁ = (-b - √Δ) / (2a) = %1$s</string>
+    <string name="step_x2">x₂ = (-b + √Δ) / (2a) = %1$s</string>
+    <string name="step_double_reason">Vì Δ = 0, phương trình có nghiệm kép:</string>
+    <string name="step_double_x">x₁ = x₂ = -b / (2a) = %1$s</string>
+    <string name="step_complex_reason">Vì Δ &lt; 0, phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp):</string>
+    <string name="step_complex_x1">x₁ = %1$s - %2$si</string>
+    <string name="step_complex_x2">x₂ = %1$s + %2$si</string>
+    <string name="step_linear_zero_all">Vì a = 0, b = 0, c = 0 nên 0x = 0.</string>
+    <string name="step_linear_infinite">Phương trình có vô số nghiệm với mọi x ∈ ℝ.</string>
+    <string name="step_linear_impossible">Vì a = 0, b = 0 và c = %1$s ≠ 0 nên 0x + %1$s = 0.</string>
+    <string name="step_linear_no_solution">Phương trình vô nghiệm.</string>
+    <string name="step_linear_form">Vì a = 0, phương trình suy biến thành bậc nhất: %1$sx + %2$s = 0</string>
+    <string name="step_linear_root">Nghiệm duy nhất: x = -c / b = %1$s</string>
+
+    <!-- Màn hình Tác giả -->
+    <string name="author_avatar_desc">Ảnh đại diện tác giả</string>
+    <string name="author_name">Nguyễn Minh Anh</string>
+    <string name="author_role">Lập trình viên Android · Sinh viên CNTT</string>
+    <string name="author_bio">Phát triển ứng dụng toán học trực quan bằng Kotlin &amp; Material Design 3.</string>
+    <string name="author_stack_label">Ngôn ngữ &amp; Kiến trúc</string>
+    <string name="author_stack_value">Kotlin · Jetpack Compose · Material Design 3</string>
+    <string name="author_topic_label">Đề tài đồ án</string>
+    <string name="author_topic_value">Giải phương trình bậc hai ax² + bx + c = 0 và vẽ đồ thị Parabol trực quan</string>
+    <string name="author_email_label">Email liên hệ</string>
+    <string name="author_email_value">minhanh.dev@example.edu.vn</string>
+    <string name="author_send_email">Gửi Email</string>
+    <string name="author_email_subject">Phản hồi ứng dụng Giải Phương Trình Bậc Hai</string>
+</resources>

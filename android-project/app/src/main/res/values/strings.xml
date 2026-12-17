@@ -1,6 +1,85 @@
 <resources>
-    <string name="app_name">Giải Phương Trình Bậc Hai</string>
-    <string name="tab_intro">Giới thiệu</string>
-    <string name="tab_solver">Giải toán</string>
-    <string name="tab_author">Tác giả</string>
+    <string name="app_name">Quadratic Solver</string>
+    <string name="tab_intro">Intro</string>
+    <string name="tab_solver">Solver</string>
+    <string name="tab_author">Author</string>
+
+    <string name="title_intro">Problem Introduction</string>
+    <string name="title_solver">Quadratic Equation Solver</string>
+    <string name="title_author">Author Information</string>
+
+    <!-- Intro Screen -->
+    <string name="intro_heading">Quadratic Equation in One Variable</string>
+    <string name="intro_formula">ax² + bx + c = 0   (a ≠ 0)</string>
+    <string name="intro_summary">Solve quadratic equations accurately across real and complex numbers, review step-by-step derivations using the discriminant Delta (Δ), and visualize the parabola y = ax² + bx + c.</string>
+    <string name="intro_cases_title">Discriminant Cases (Δ = b² - 4ac)</string>
+    <string name="case_gt_zero_desc">Two distinct real roots. The parabola intersects the x-axis (Ox) at two points.</string>
+    <string name="case_eq_zero_desc">One repeated real root x = -b / (2a). The parabola vertex touches the x-axis.</string>
+    <string name="case_lt_zero_desc">No real roots (two complex conjugate roots). The parabola does not cross the x-axis.</string>
+    <string name="case_a_zero_desc">Reduces to a linear equation bx + c = 0 whose graph is a straight line.</string>
+    <string name="intro_geometry_title">Geometric Meaning &amp; Viète’s Formulas</string>
+    <string name="intro_geometry_body">• Vertex V(-b/2a, -Δ/4a) is the extremum of the parabola.\n• Coefficient a &gt; 0 opens upward; a &lt; 0 opens downward.\n• When Δ ≥ 0: sum of roots S = x₁ + x₂ = -b/a and product P = x₁·x₂ = c/a.</string>
+    <string name="intro_cta">Start Solving</string>
+
+    <!-- Solver Screen -->
+    <string name="preset_two_roots">2 roots (Δ &gt; 0)</string>
+    <string name="preset_double_root">Double root (Δ = 0)</string>
+    <string name="preset_complex_roots">Complex (Δ &lt; 0)</string>
+    <string name="preset_linear">Linear (a = 0)</string>
+    <string name="coeff_a">Coeff a</string>
+    <string name="coeff_b">Coeff b</string>
+    <string name="coeff_c">Coeff c</string>
+    <string name="reset_default">Reset to default</string>
+    <string name="slider_a_label">Quick adjust a: %1$s</string>
+    <string name="graph_title">Visual Graph y = ax² + bx + c</string>
+    <string name="graph_legend">Green dots: x-intercepts (roots) · Orange dot: vertex · Dashed line: axis of symmetry</string>
+    <string name="vertex_symbol">V</string>
+
+    <string name="result_two_real_title">Two Distinct Real Roots</string>
+    <string name="result_two_real_roots">x₁ = %1$s   |   x₂ = %2$s</string>
+    <string name="result_delta_value">Δ = %1$s</string>
+    <string name="result_double_title">Repeated Real Root (Double Root)</string>
+    <string name="result_double_root">x₁ = x₂ = %1$s</string>
+    <string name="result_delta_zero">Δ = 0</string>
+    <string name="result_complex_title">No Real Roots (Complex Conjugate Roots)</string>
+    <string name="result_complex_roots">x₁,₂ = %1$s ± %2$si</string>
+    <string name="result_delta_negative">Δ = %1$s &lt; 0</string>
+    <string name="result_linear_title">Linear Equation (a = 0)</string>
+    <string name="result_infinite">Infinitely many solutions</string>
+    <string name="result_single_root">x = %1$s</string>
+    <string name="result_no_solution">No solution</string>
+
+    <string name="steps_title">Step-by-Step Solution</string>
+    <string name="step_equation">Equation: %1$s</string>
+    <string name="step_coefficients">Coefficients: a = %1$s, b = %2$s, c = %3$s</string>
+    <string name="step_delta">Discriminant Δ = b² - 4ac = (%1$s)² - 4·(%2$s)·(%3$s) = %4$s</string>
+    <string name="step_vertex">Vertex V(%1$s, %2$s) · Axis of symmetry x = %1$s</string>
+    <string name="step_two_real_reason">Since Δ &gt; 0, there are two distinct real roots:</string>
+    <string name="step_x1">x₁ = (-b - √Δ) / (2a) = %1$s</string>
+    <string name="step_x2">x₂ = (-b + √Δ) / (2a) = %1$s</string>
+    <string name="step_double_reason">Since Δ = 0, there is one repeated root:</string>
+    <string name="step_double_x">x₁ = x₂ = -b / (2a) = %1$s</string>
+    <string name="step_complex_reason">Since Δ &lt; 0, there are no real roots (two complex conjugate roots):</string>
+    <string name="step_complex_x1">x₁ = %1$s - %2$si</string>
+    <string name="step_complex_x2">x₂ = %1$s + %2$si</string>
+    <string name="step_linear_zero_all">Since a = 0, b = 0, and c = 0, the equation becomes 0x = 0.</string>
+    <string name="step_linear_infinite">The equation has infinitely many solutions for all x ∈ ℝ.</string>
+    <string name="step_linear_impossible">Since a = 0, b = 0, and c = %1$s ≠ 0, the equation %1$s = 0 is inconsistent.</string>
+    <string name="step_linear_no_solution">The equation has no solution.</string>
+    <string name="step_linear_form">Since a = 0, the equation reduces to a linear equation: %1$sx + %2$s = 0</string>
+    <string name="step_linear_root">Unique root: x = -c / b = %1$s</string>
+
+    <!-- Author Screen -->
+    <string name="author_avatar_desc">Author profile avatar</string>
+    <string name="author_name">Nguyễn Minh Anh</string>
+    <string name="author_role">Android Developer · IT Student</string>
+    <string name="author_bio">Building visual math learning apps for Android using Kotlin and Material Design 3.</string>
+    <string name="author_stack_label">Language &amp; Architecture</string>
+    <string name="author_stack_value">Kotlin · Jetpack Compose · Material Design 3</string>
+    <string name="author_topic_label">Project Topic</string>
+    <string name="author_topic_value">Quadratic equation solver ax² + bx + c = 0 with interactive parabola graph</string>
+    <string name="author_email_label">Contact Email</string>
+    <string name="author_email_value">minhanh.dev@example.edu.vn</string>
+    <string name="author_send_email">Send Email</string>
+    <string name="author_email_subject">Feedback: Quadratic Solver Android App</string>
 </resources>

@@ -5,35 +5,42 @@ import kotlin.math.sqrt
 
 sealed interface SolutionState {
     data class TwoRealRoots(
+        val a: Double,
+        val b: Double,
+        val c: Double,
         val delta: Double,
         val x1: Double,
         val x2: Double,
         val vertexX: Double,
-        val vertexY: Double,
-        val steps: List<String>
+        val vertexY: Double
     ) : SolutionState
 
     data class DoubleRoot(
+        val a: Double,
+        val b: Double,
+        val c: Double,
         val delta: Double,
         val x: Double,
         val vertexX: Double,
-        val vertexY: Double,
-        val steps: List<String>
+        val vertexY: Double
     ) : SolutionState
 
     data class ComplexRoots(
+        val a: Double,
+        val b: Double,
+        val c: Double,
         val delta: Double,
         val realPart: Double,
         val imagPart: Double,
         val vertexX: Double,
-        val vertexY: Double,
-        val steps: List<String>
+        val vertexY: Double
     ) : SolutionState
 
     data class LinearEquation(
+        val b: Double,
+        val c: Double,
         val root: Double?,
-        val infiniteSolutions: Boolean,
-        val steps: List<String>
+        val infiniteSolutions: Boolean
     ) : SolutionState
 }
 
@@ -50,57 +57,47 @@ object QuadraticSolver {
         val vertexX = -b / (2.0 * a)
         val vertexY = a * vertexX * vertexX + b * vertexX + c
 
-        val eqString = formatEquation(a, b, c)
-        val commonSteps = mutableListOf(
-            "Phương trình có dạng: $eqString",
-            "Hệ số: a = ${fmt(a)}, b = ${fmt(b)}, c = ${fmt(c)}",
-            "Tính biệt thức Δ = b² - 4ac = (${fmt(b)})² - 4·(${fmt(a)})·(${fmt(c)}) = ${fmt(delta)}",
-            "Đỉnh Parabol I(${fmt(vertexX)}, ${fmt(vertexY)}) · Trục đối xứng x = ${fmt(vertexX)}"
-        )
-
         return when {
             delta > EPSILON -> {
                 val sqrtDelta = sqrt(delta)
                 val x1 = (-b - sqrtDelta) / (2.0 * a)
                 val x2 = (-b + sqrtDelta) / (2.0 * a)
                 val sorted = listOf(x1, x2).sorted()
-                commonSteps.add("Vì Δ > 0, phương trình có 2 nghiệm thực phân biệt:")
-                commonSteps.add("x₁ = (-b - √Δ) / (2a) = ${fmt(sorted[0])}")
-                commonSteps.add("x₂ = (-b + √Δ) / (2a) = ${fmt(sorted[1])}")
                 SolutionState.TwoRealRoots(
+                    a = a,
+                    b = b,
+                    c = c,
                     delta = delta,
                     x1 = sorted[0],
                     x2 = sorted[1],
                     vertexX = vertexX,
-                    vertexY = vertexY,
-                    steps = commonSteps
+                    vertexY = vertexY
                 )
             }
             abs(delta) <= EPSILON -> {
                 val x = -b / (2.0 * a)
-                commonSteps.add("Vì Δ = 0, phương trình có nghiệm kép:")
-                commonSteps.add("x₁ = x₂ = -b / (2a) = ${fmt(x)}")
                 SolutionState.DoubleRoot(
+                    a = a,
+                    b = b,
+                    c = c,
                     delta = 0.0,
                     x = x,
                     vertexX = vertexX,
-                    vertexY = vertexY,
-                    steps = commonSteps
+                    vertexY = vertexY
                 )
             }
             else -> {
                 val realPart = -b / (2.0 * a)
                 val imagPart = sqrt(-delta) / abs(2.0 * a)
-                commonSteps.add("Vì Δ < 0, phương trình vô nghiệm thực (có 2 nghiệm phức liên hợp):")
-                commonSteps.add("x₁ = ${fmt(realPart)} - ${fmt(imagPart)}i")
-                commonSteps.add("x₂ = ${fmt(realPart)} + ${fmt(imagPart)}i")
                 SolutionState.ComplexRoots(
+                    a = a,
+                    b = b,
+                    c = c,
                     delta = delta,
                     realPart = realPart,
                     imagPart = imagPart,
                     vertexX = vertexX,
-                    vertexY = vertexY,
-                    steps = commonSteps
+                    vertexY = vertexY
                 )
             }
         }
@@ -109,32 +106,23 @@ object QuadraticSolver {
     private fun solveLinear(b: Double, c: Double): SolutionState {
         return when {
             abs(b) < EPSILON && abs(c) < EPSILON -> SolutionState.LinearEquation(
+                b = b,
+                c = c,
                 root = null,
-                infiniteSolutions = true,
-                steps = listOf(
-                    "Vì a = 0, b = 0, c = 0 nên 0x = 0.",
-                    "Phương trình có vô số nghiệm với mọi x ∈ ℝ."
-                )
+                infiniteSolutions = true
             )
             abs(b) < EPSILON -> SolutionState.LinearEquation(
+                b = b,
+                c = c,
                 root = null,
-                infiniteSolutions = false,
-                steps = listOf(
-                    "Vì a = 0, b = 0 và c = ${fmt(c)} ≠ 0 nên 0x + ${fmt(c)} = 0.",
-                    "Phương trình vô nghiệm."
-                )
+                infiniteSolutions = false
             )
-            else -> {
-                val root = -c / b
-                SolutionState.LinearEquation(
-                    root = root,
-                    infiniteSolutions = false,
-                    steps = listOf(
-                        "Vì a = 0, phương trình suy biến thành bậc nhất: ${fmt(b)}x + ${fmt(c)} = 0",
-                        "Nghiệm duy nhất: x = -c / b = ${fmt(root)}"
-                    )
-                )
-            }
+            else -> SolutionState.LinearEquation(
+                b = b,
+                c = c,
+                root = -c / b,
+                infiniteSolutions = false
+            )
         }
     }
 
